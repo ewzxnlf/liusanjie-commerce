@@ -47,3 +47,8 @@ This repository is a customized fork of CRMEB v8.0.0. Development should preserv
 ## Documentation
 
 Public documentation in this repository covers code, architecture, setup, testing, and contribution workflows. Business-sensitive planning and operational details are maintained separately in a private planning repository.
+
+Server implementation documents:
+
+- [Channel attribution backend progress](docs/server/CHANNEL_ATTRIBUTION_PROGRESS.md)
+- [Channel attribution server installation and validation](docs/server/CHANNEL_ATTRIBUTION_SERVER_GUIDE.md)
