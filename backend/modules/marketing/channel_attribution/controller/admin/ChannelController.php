@@ -12,7 +12,8 @@ use think\facade\App;
 
 class ChannelController extends AuthController
 {
-    protected ChannelServices $services;
+    /** @var ChannelServices */
+    protected $services;
 
     public function __construct(App $app, ChannelServices $services)
     {

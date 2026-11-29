@@ -33,7 +33,8 @@ export function resolveEntryChannel(options) {
 
 			const landingUrl = channelData?.landing_url;
 			if (landingUrl && landingUrl.startsWith('/')) {
-				uni.reLaunch({ url: landingUrl });
+				const targetUrl = landingUrl === '/' ? '/pages/index/index' : landingUrl;
+				uni.reLaunch({ url: targetUrl });
 			}
 			return channelData;
 		})
