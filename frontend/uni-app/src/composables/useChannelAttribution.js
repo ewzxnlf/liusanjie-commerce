@@ -3,11 +3,23 @@ import { resolveChannelCode } from '@/api/channelAttribution.js';
 const CHANNEL_CACHE_KEY = 'LSJ_CHANNEL_ATTRIBUTION';
 const handledCodes = new Set();
 
+function getCodeFromUrl(rawUrl) {
+	if (!rawUrl) return '';
+	const matched = String(rawUrl).match(/[?&](?:channel_code|channelCode)=([^&#]+)/);
+	return matched ? decodeURIComponent(matched[1]) : '';
+}
+
 function getEntryCode(options) {
 	const query = options?.query || {};
 	if (query.channel_code || query.channelCode) {
 		return query.channel_code || query.channelCode;
 	}
+
+	// #ifdef APP-PLUS
+	const schemeArguments = typeof plus !== 'undefined' ? plus.runtime.arguments : '';
+	const schemeCode = getCodeFromUrl(schemeArguments);
+	if (schemeCode) return schemeCode;
+	// #endif
 
 	if (!query.scene) return '';
 	const scene = decodeURIComponent(query.scene);

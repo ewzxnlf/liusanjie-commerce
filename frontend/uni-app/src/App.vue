@@ -113,6 +113,7 @@ onShow(() => {
   refreshSubscribeTemplateIds(getTempIds);
   // #endif
   const queryData = uni.getEnterOptionsSync(); // uni-app版本 3.5.1+ 支持
+  resolveEntryChannel(queryData);
   if (queryData.query.spid) {
     Cache.set(SPID, queryData.query.spid);
     globalData().spid = queryData.query.spid;
