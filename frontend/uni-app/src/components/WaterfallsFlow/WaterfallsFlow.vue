@@ -195,7 +195,7 @@ $grid-gap: 10px;
 .wf-page1 .wf-item {
 	margin-top: 20rpx;
 	background-color: #fff;
-	border-radius: 20rpx;
+	border-radius: var(--lsj-card-radius, 24rpx);
 	padding-bottom: 0;
 }
 </style>

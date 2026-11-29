@@ -1,0 +1,67 @@
+/* 刘三姐商城统一视觉基础：高转化促销风格，主题色仍由后台装修配置驱动。 */
+page {
+	--lsj-page-bg: #f6f6f8;
+	--lsj-card-bg: #ffffff;
+	--lsj-text-main: #202124;
+	--lsj-text-secondary: #7d7f85;
+	--lsj-border-color: #f0f0f2;
+	--lsj-card-radius: 24rpx;
+	--lsj-control-radius: 999rpx;
+	--lsj-card-shadow: 0 10rpx 30rpx rgba(43, 26, 20, 0.06);
+	color: var(--lsj-text-main);
+	background: var(--lsj-page-bg);
+}
+
+.lsj-card {
+	background: var(--lsj-card-bg);
+	border: 1rpx solid var(--lsj-border-color);
+	border-radius: var(--lsj-card-radius);
+	box-shadow: var(--lsj-card-shadow);
+}
+
+.lsj-section-title {
+	display: flex;
+	align-items: center;
+	font-size: 32rpx;
+	font-weight: 700;
+	line-height: 44rpx;
+}
+
+.lsj-section-title::before {
+	width: 8rpx;
+	height: 30rpx;
+	margin-right: 12rpx;
+	background: var(--view-theme, #e93323);
+	border-radius: 8rpx;
+	content: '';
+}
+
+.lsj-primary-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 76rpx;
+	padding: 0 34rpx;
+	color: #fff;
+	font-size: 28rpx;
+	font-weight: 600;
+	background: linear-gradient(90deg, var(--view-main-start, #ff6b35), var(--view-main-over, #e93323));
+	border-radius: var(--lsj-control-radius);
+	box-shadow: 0 12rpx 24rpx var(--view-op-ten, rgba(233, 51, 35, 0.16));
+}
+
+.lsj-promo-tag {
+	display: inline-flex;
+	align-items: center;
+	height: 36rpx;
+	padding: 0 12rpx;
+	color: var(--view-theme, #e93323);
+	font-size: 20rpx;
+	background: var(--view-op-ten, rgba(233, 51, 35, 0.1));
+	border-radius: 8rpx;
+}
+
+.lsj-safe-bottom {
+	padding-bottom: constant(safe-area-inset-bottom);
+	padding-bottom: env(safe-area-inset-bottom);
+}

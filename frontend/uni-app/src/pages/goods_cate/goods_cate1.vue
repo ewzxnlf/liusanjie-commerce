@@ -253,6 +253,7 @@ defineExpose({
 	.productSort {
 		display: flex;
 		flex-direction: column;
+		background: var(--lsj-page-bg, #f6f6f8);
 		//#ifdef MP
 		height: calc(100vh - var(--window-top)) !important;
 		//#endif
@@ -263,15 +264,18 @@ defineExpose({
 	.productSort .header {
 		width: 100%;
 		height: 96rpx;
-		background-color: #fff;
-		border-bottom: 1rpx solid #f5f5f5;
+		padding: 0 24rpx;
+		background: linear-gradient(180deg, #fff8f2 0%, #ffffff 100%);
+		border-bottom: 1rpx solid var(--lsj-border-color, #f0f0f2);
 	}
 
 	.productSort .header .input {
-		width: 700rpx;
-		height: 60rpx;
-		background-color: #f5f5f5;
+		width: 100%;
+		height: 66rpx;
+		background-color: #fff;
 		border-radius: 50rpx;
+		border: 1rpx solid rgba(233, 51, 35, 0.12);
+		box-shadow: 0 8rpx 22rpx rgba(43, 26, 20, 0.05);
 		box-sizing: border-box;
 		padding: 0 25rpx;
 	}
@@ -308,7 +312,7 @@ defineExpose({
 		width: 180rpx;
 		height: 100%;
 		overflow: hidden;
-		background-color: #f7f7f7;
+		background-color: var(--lsj-page-bg, #f6f6f8);
 	}
 
 	.productSort .aside .item {
@@ -321,24 +325,24 @@ defineExpose({
 
 	.productSort .aside .item.on {
 		background-color: #fff;
-		border-left: 4rpx solid var(--view-theme);
+		border-left: 6rpx solid var(--view-theme);
 		width: 100%;
 		color: var(--view-theme);
-		font-weight: bold;
+		font-weight: 600;
 	}
 
 	.productSort .conter {
 		flex: 1;
 		height: 100%;
 		overflow: hidden;
-		padding: 0 14rpx;
+		padding: 0 18rpx;
 		background-color: #fff;
 		position: relative;
 		padding-bottom: 100rpx;
 	}
 
 	.productSort .conter .listw {
-		padding-top: 20rpx;
+		padding: 20rpx 0 10rpx;
 	}
 
 	.productSort .conter .listw .title {
@@ -346,7 +350,7 @@ defineExpose({
 	}
 
 	.productSort .conter .listw .title .line {
-		width: 100rpx;
+		width: 56rpx;
 		height: 2rpx;
 		background-color: #f0f0f0;
 	}
@@ -355,7 +359,7 @@ defineExpose({
 		font-size: 28rpx;
 		color: #333;
 		margin: 0 30rpx;
-		font-weight: bold;
+		font-weight: 700;
 	}
 
 	.productSort .conter .list {
@@ -370,13 +374,15 @@ defineExpose({
 	.productSort .conter .list .item .picture {
 		width: 120rpx;
 		height: 120rpx;
-		border-radius: 50%;
+		border-radius: 24rpx;
+		background: #f8f8fa;
+		overflow: hidden;
 	}
 
 	.productSort .conter .list .item .picture image {
 		width: 100%;
 		height: 100%;
-		border-radius: 50%;
+		border-radius: 24rpx;
 	}
 
 	.productSort .conter .list .item .picture {
@@ -391,7 +397,7 @@ defineExpose({
 
 			width: 120rpx;
 			height: 120rpx;
-			border-radius: 50%;
+			border-radius: 24rpx;
 		}
 	}
 

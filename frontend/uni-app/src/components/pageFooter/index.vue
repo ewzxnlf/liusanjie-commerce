@@ -283,6 +283,8 @@ function goRouter(item) {
   bottom: 0;
   left: 0;
   display: flex;
+  border-top: 1rpx solid rgba(32, 33, 36, 0.06);
+  box-shadow: 0 -12rpx 36rpx rgba(43, 26, 20, 0.08);
 
   .foot-item image {
     display: block;
@@ -299,7 +301,16 @@ function goRouter(item) {
 
     &.active {
       color: var(--view-theme);
+      font-weight: 600;
     }
+  }
+
+  .foot-item image {
+    transition: transform 0.2s ease;
+  }
+
+  .foot-item:active image {
+    transform: scale(0.9);
   }
 }
 .page-footer :deep(.uni-badge--x){

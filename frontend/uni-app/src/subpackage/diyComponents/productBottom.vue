@@ -505,7 +505,8 @@ function goOpenVip() {
   width: 100%;
   box-sizing: border-box;
   z-index: 277;
-  border-top: 1rpx solid #f0f0f0; // 保留默认边框作为兜底
+  border-top: 1rpx solid var(--lsj-border-color, #f0f0f2); // 保留默认边框作为兜底
+  box-shadow: 0 -10rpx 30rpx rgba(43, 26, 20, 0.08);
   height: 100rpx;
   height: calc(100rpx + constant(safe-area-inset-bottom)); ///兼容 IOS<11.2/
   height: calc(100rpx + env(safe-area-inset-bottom)); ///兼容 IOS>11.2/
@@ -575,12 +576,14 @@ function goOpenVip() {
     }
 
     .joinCart {
-      background-color: var(--view-bntColor);
+      background: linear-gradient(90deg, #ffb020 0%, var(--view-bntColor, #ff7a1a) 100%);
       margin-right: 20rpx;
+      box-shadow: 0 10rpx 22rpx rgba(255, 138, 32, 0.18);
     }
 
     .buy {
-      background-color: var(--view-theme);
+      background: linear-gradient(90deg, var(--view-main-start, #ff6b35), var(--view-main-over, #e93323));
+      box-shadow: 0 10rpx 22rpx var(--view-op-ten, rgba(233, 51, 35, 0.16));
     }
   }
 }

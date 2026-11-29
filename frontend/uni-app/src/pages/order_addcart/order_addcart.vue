@@ -1,19 +1,9 @@
 <template>
   <view :style="colorStyle" class="order-addcart">
-    <view class="guarantee-bar">
-      <view class="guarantee-item"
-        ><text class="iconfont icon-xuanzhong"></text
-        ><text>{{ $t(`100%正品保证`) }}</text></view
-      >
-      <view class="guarantee-item"
-        ><text class="iconfont icon-xuanzhong"></text
-        ><text>{{ $t(`所有商品精挑细选`) }}</text></view
-      >
-      <view class="guarantee-item"
-        ><text class="iconfont icon-xuanzhong"></text
-        ><text>{{ $t(`售后无忧`) }}</text></view
-      >
-    </view>
+    <LsjTrustBar
+      class="guarantee-bar"
+      :items="['100%正品保证', '所有商品精挑细选', '售后无忧']"
+    />
     <view class="main-content" v-if="canShow">
       <view class="nav-bar">
         <view class="nav-left"
@@ -256,6 +246,7 @@ import { toLogin } from "@/libs/login.js";
 import recommend from "@/components/recommend";
 import productWindow from "@/components/productWindow";
 import pageFooter from "@/components/pageFooter/index.vue";
+import LsjTrustBar from "@/components/LsjTrustBar/LsjTrustBar.vue";
 import { HTTP_REQUEST_URL } from "@/config/app";
 import { Throttle } from "@/utils/validate.js";
 import util from "@/utils/util.js";
@@ -966,27 +957,15 @@ function unsetCart() {
 <style scoped lang="scss">
 .order-addcart {
   min-height: 100vh;
-  background: #f5f5f5;
+  background: var(--lsj-page-bg, #f6f6f8);
 }
 .guarantee-bar {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  height: 76rpx;
-  padding: 0 30rpx;
-  font-size: 22rpx;
-  color: #8c8c8c;
-  background: #f5f5f5;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 10;
   box-sizing: border-box;
-  .iconfont {
-    font-size: 25rpx;
-    margin-right: 8rpx;
-  }
 }
 .main-content {
   padding-top: 76rpx;
@@ -999,7 +978,8 @@ function unsetCart() {
   padding: 0 30rpx;
   font-size: 28rpx;
   color: #282828;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1rpx solid var(--lsj-border-color, #f0f0f2);
   position: fixed;
   top: 76rpx;
   left: 0;
@@ -1032,7 +1012,10 @@ function unsetCart() {
     align-items: center;
     padding: 25rpx 30rpx;
     background: #fff;
-    margin-bottom: 15rpx;
+    margin: 0 20rpx 18rpx;
+    border: 1rpx solid var(--lsj-border-color, #f0f0f2);
+    border-radius: var(--lsj-card-radius, 24rpx);
+    box-shadow: var(--lsj-card-shadow, 0 10rpx 30rpx rgba(43, 26, 20, 0.06));
     .goods-main {
       flex: 1;
       min-width: 0;
@@ -1045,7 +1028,7 @@ function unsetCart() {
       width: 160rpx;
       height: 160rpx;
       flex-shrink: 0;
-      border-radius: 6rpx;
+      border-radius: 18rpx;
       overflow: hidden;
       image {
         width: 100%;
@@ -1139,7 +1122,9 @@ function unsetCart() {
 }
 .invalid-section {
   background: #fff;
-  margin-top: 15rpx;
+  margin: 18rpx 20rpx 0;
+  border-radius: var(--lsj-card-radius, 24rpx);
+  overflow: hidden;
   .invalid-header {
     display: flex;
     justify-content: space-between;
@@ -1265,7 +1250,8 @@ function unsetCart() {
   position: fixed;
   left: 0;
   right: 0;
-  border-top: 1rpx solid #eee;
+  border-top: 1rpx solid var(--lsj-border-color, #f0f0f2);
+  box-shadow: 0 -10rpx 30rpx rgba(43, 26, 20, 0.05);
   bottom: 98rpx;
   bottom: calc(98rpx + constant(safe-area-inset-bottom));
   bottom: calc(98rpx + env(safe-area-inset-bottom));
@@ -1294,7 +1280,8 @@ function unsetCart() {
       text-align: center;
       line-height: 70rpx;
       margin-left: 22rpx;
-      background: var(--view-theme);
+      background: linear-gradient(90deg, var(--view-main-start, #ff6b35), var(--view-main-over, #e93323));
+      box-shadow: 0 10rpx 22rpx var(--view-op-ten, rgba(233, 51, 35, 0.16));
       border: none;
     }
   }
