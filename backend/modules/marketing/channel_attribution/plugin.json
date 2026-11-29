@@ -1,0 +1,14 @@
+{
+    "key": "lsj_channel_attribution",
+    "name": "渠道归因",
+    "description": "私域渠道与渠道码管理，为后续用户及订单归因提供统一入口",
+    "version": "1.0.0",
+    "author": "liusanjie-commerce Team",
+    "type": "marketing",
+    "path": "modules/marketing/channel_attribution",
+    "default_install": false,
+    "require": {
+        "crmeb": "^8.0",
+        "php": "^8.2"
+    }
+}
