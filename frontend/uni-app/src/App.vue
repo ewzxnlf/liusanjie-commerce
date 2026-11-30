@@ -33,6 +33,7 @@ import Cache from "@/utils/cache";
 import { SPID } from "@/config/cache";
 import i18n from "@/utils/lang.js";
 import { applyTheme } from "@/utils/theme.js";
+import { resolveEntryChannel } from "@/composables/useChannelAttribution.js";
 // #ifdef MP-WEIXIN
 import { refreshSubscribeTemplateIds } from "@/utils/subscribeMessage.js";
 // #endif
@@ -112,6 +113,7 @@ onShow(() => {
   refreshSubscribeTemplateIds(getTempIds);
   // #endif
   const queryData = uni.getEnterOptionsSync(); // uni-app版本 3.5.1+ 支持
+  resolveEntryChannel(queryData);
   if (queryData.query.spid) {
     Cache.set(SPID, queryData.query.spid);
     globalData().spid = queryData.query.spid;
@@ -151,6 +153,7 @@ onShow(() => {
 });
 
 onLaunch(async (option) => {
+  resolveEntryChannel(option);
   basicConfig().then((res) => {
     uni.setStorageSync("BASIC_CONFIG", res.data);
   });
@@ -348,6 +351,7 @@ onHide(() => {
 @import "@/styles/css/style.scss";
 @import "@/styles/css/unocss.css";
 @import "@/styles/fonts/font.scss";
+@import "@/styles/liusanjie-commerce.scss";
 
 view {
   box-sizing: border-box;

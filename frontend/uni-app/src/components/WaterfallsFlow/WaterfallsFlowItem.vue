@@ -6,7 +6,7 @@
 			:image-src="item.image"
 			width="100%"
 			height="345rpx"
-			borderRadius="16rpx 16rpx 0 0"></easy-loadimage>
+			borderRadius="24rpx 24rpx 0 0"></easy-loadimage>
 		</view>
 		<view class="info_box">
 			<view class="w-full line2 fs-28 text--w111-333 lh-40rpx">
@@ -71,11 +71,13 @@
 	.wf-item-page {
 		background: #fff;
 		overflow: hidden;
-		border-radius: 20rpx;
+		border: 1rpx solid var(--lsj-border-color, #f0f0f2);
+		border-radius: var(--lsj-card-radius, 24rpx);
+		box-shadow: var(--lsj-card-shadow, 0 10rpx 30rpx rgba(43, 26, 20, 0.06));
 	}
 	.info_box{
 		padding: 16rpx 20rpx;
-		border-radius: 0 0 20rpx 20rpx;
+		border-radius: 0 0 var(--lsj-card-radius, 24rpx) var(--lsj-card-radius, 24rpx);
 		background-color: #fff;
 	}
 	.text-primary-con{

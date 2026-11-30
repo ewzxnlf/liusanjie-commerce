@@ -730,7 +730,7 @@ onReachBottom(() => {
 }
 
 page {
-	background-color: #fff;
+	background-color: var(--lsj-page-bg, #f6f6f8);
 	height: 100vh;
 	overflow: hidden;
 }
@@ -763,7 +763,8 @@ page {
 	.header {
 		flex-shrink: 0;
 		height: 128rpx;
-		background-color: #fff;
+		padding: 0 24rpx;
+		background: linear-gradient(180deg, #fff8f2 0%, #ffffff 100%);
 		width: 100%;
 		z-index: 99;
 		border-bottom: 1px solid #f0f0f0;
@@ -773,6 +774,7 @@ page {
 			height: 68rpx;
 			border-radius: 50%;
 			background-color: var(--view-theme);
+			box-shadow: 0 8rpx 20rpx var(--view-op-ten, rgba(233, 51, 35, 0.16));
 			text-align: center;
 			line-height: 68rpx;
 
@@ -783,10 +785,12 @@ page {
 		}
 
 		.search {
-			width: 600rpx;
+			flex: 1;
 			height: 68rpx;
 			border-radius: 36rpx;
-			background-color: #f8f8f8;
+			background-color: #fff;
+			border: 1rpx solid rgba(233, 51, 35, 0.12);
+			box-shadow: 0 8rpx 22rpx rgba(43, 26, 20, 0.05);
 			font-size: 26rpx;
 			color: #adadad;
 			margin-left: 22rpx;
@@ -807,7 +811,7 @@ page {
 		.aside {
 			flex-shrink: 0;
 			width: 23%;
-			background-color: #f7f7f7;
+			background-color: var(--lsj-page-bg, #f6f6f8);
 			overflow: hidden;
 			display: flex;
 			flex-direction: column;
@@ -1027,7 +1031,7 @@ page {
 		flex-shrink: 0;
 		width: 100%;
 		background-color: #fff;
-		box-shadow: 0px -3rpx 16rpx rgba(36, 12, 12, 0.05);
+		box-shadow: 0 -10rpx 30rpx rgba(43, 26, 20, 0.08);
 		z-index: 101;
 		padding: 12rpx 30rpx;
 		box-sizing: border-box;
@@ -1080,7 +1084,8 @@ page {
 			.bnt {
 				width: 222rpx;
 				height: 76rpx;
-				background: var(--view-theme);
+				background: linear-gradient(90deg, var(--view-main-start, #ff6b35), var(--view-main-over, #e93323));
+				box-shadow: 0 10rpx 22rpx var(--view-op-ten, rgba(233, 51, 35, 0.16));
 				border-radius: 46rpx;
 				line-height: 76rpx;
 				text-align: center;

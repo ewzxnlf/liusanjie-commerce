@@ -595,10 +595,12 @@ function getCopyRight() {
 <style lang="scss">
 .new-users {
   padding-bottom: 100rpx;
+  min-height: 100vh;
+  background-color: var(--lsj-page-bg, #f6f6f8);
   .sys-head {
     position: relative;
     width: 100%;
-    background: #fff;
+    background: linear-gradient(180deg, #fff4ec 0%, #ffffff 100%);
     z-index: 50;
 
     .sys-bar {
@@ -611,8 +613,8 @@ function getCopyRight() {
       line-height: 43px;
       text-align: center;
       font-size: 32rpx;
-      color: #000;
-      font-weight: 500;
+      color: var(--lsj-text-main, #202124);
+      font-weight: 700;
       position: relative;
       z-index: 10;
     }
